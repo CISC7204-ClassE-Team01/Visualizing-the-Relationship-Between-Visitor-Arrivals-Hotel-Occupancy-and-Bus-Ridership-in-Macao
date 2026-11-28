@@ -165,7 +165,12 @@ register, and re-running a notebook overwrites the file the report cites instead
 an unreferenced copy beside it:
 
 - `fig1_...` to `fig14_...` - drawn by `notebooks/cisc7204_pipeline_M3_vivi.ipynb` (14
-  files). Since 2026-11-28 `fig1`-`fig6` are written only by this notebook: the former
+  files). Since 2026-11-28 the same cell (section 14, cell 66) also writes
+  `fig12a_optional_event_gateway.png` and `fig12b_optional_shuttle_goldenweek.png`, the two
+  halves that Figures 22 and 23 of the report print separately; `fig12_optional_blocks.png`
+  keeps the five blocks as a single frame for anyone reading `figures/` directly and is no
+  longer embedded in the report. That makes 16 pipeline files and 32 PNGs in `figures/`.
+  Since 2026-11-28 `fig1`-`fig6` are written only by this notebook: the former
   `cisc7204_proposal_figures_colour.ipynb`, which re-emitted the same six names, has been removed;
 - `viz_...` - 16 files named by `notebooks/CISC7204_ClassE_Team01_Visualization_updated.ipynb`,
   of which 10 are still drawn there (`viz_fig02a`, `viz_fig_h1`, `viz_fig_h2`, `viz_fig06`-`viz_fig12`).
