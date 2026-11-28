@@ -107,7 +107,7 @@ about the extraction behind it.
 
 **The M3 pipeline is one file and needs no helper script.**
 `notebooks/cisc7204_pipeline_M3_vivi.ipynb` builds every panel, the matching layers, the
-period tables, the 24-district geometry and all sixteen figures inside its own cells, and
+period tables, the 24-district geometry and all fourteen chart files (fig1 to fig14) inside its own cells, and
 displays each figure in the notebook. Run it top to bottom; nothing has to be executed
 beforehand. `scripts/build_period_analysis.py` and `scripts/build_district_map.py` are
 legacy artefacts kept only so the CSVs and the PNG already committed can be traced back to
@@ -136,7 +136,7 @@ network access to retrieve it again.
 | `scripts/build_panels.py` | Builds the three integrated panels from raw / intermediate files, snapshotting the previous versions first |
 | `scripts/sync_dashboard_data.py` | Copies the panels from `data_processed/` into `Dashboard/data/`, MD5 compared; `--check` verifies only |
 | `figures/fig1_general_trend.png` ... `fig6_workplan.png` | The six figure files embedded in the proposal, in proposal order; drawn by code cells 19-24 of the pipeline notebook below |
-| `notebooks/cisc7204_pipeline_M3_vivi.ipynb` | Main analysis pipeline: cleaning, panels, matching layer, Figures 1-13 (Sections 7 and 14), the six proposal figures (code cells 19-24) and the 24-district map with its interactive twin (Section 15) |
+| `notebooks/cisc7204_pipeline_M3_vivi.ipynb` | Main analysis pipeline: cleaning, panels, matching layer, Figures 1-14 as drawn in Sections 12, 14 and 15, the six proposal figures (code cells 19-24) and the 24-district map with its interactive twin (Section 15) |
 | `scripts/build_period_analysis.py` | Legacy: first wrote the monthly / quarterly / annual tables and the optional blocks. Section 14 of the notebook now derives them itself and rewrites the same CSVs |
 | `figures/fig7_*.png` ... `fig13_*.png` | The seven extra figures drawn by Section 14 - **not** embedded in the proposal |
 | `scripts/build_district_map.py` | Legacy: first built the 24-district geometry layer, its indicators and Figure 14. Section 15 of the notebook now builds all three from the panel it already holds |
@@ -250,9 +250,9 @@ Figures 1-5 and Figure 8 were drawn twice, once here and once in
 `notebooks/CISC7204_ClassE_Team01_Visualization_updated.ipynb`. The six objects are visitor
 arrivals and bus ridership only — arrivals, bus trips, the per-visitor ratio, the zone and hour
 shares of demand against scheduled supply, the district × hour head count and the seasonal index —
-and the earlier source of those measurements is this pipeline. The drawing code therefore runs
-here again (code cells 19-23 and 30 as of 2026-11-28) and the PNG written by this notebook is the
-artwork embedded in the final report: `fig1_general_trend.png` (fig1, report Figure 2),
+and the earlier source of those measurements is this pipeline. The drawing code therefore lives here rather than there: a full
+rerun on 2026-11-28 executed all 40 code cells of this notebook with no error and no unexecuted
+cell, and the PNG written by this notebook is the artwork embedded in the final report: `fig1_general_trend.png` (fig1, report Figure 2),
 `fig2_zone_mismatch.png` (fig2, Figure 12), `fig3_hourly_profile.png` (fig3, Figure 14),
 `fig4_correlation.png` (fig4, Figure 6), `fig5_district_hour_heatmap.png` (fig5, Figure 16) and
 `fig8_seasonality.png` (fig8, Figure 10). The visualisation notebook now carries a pointer comment
@@ -321,7 +321,7 @@ from the panels the notebook already holds and writes them to `data_processed/`,
 no CSV is read back from disk. Section 15 does the same for the geometry layer.
 
 ```bash
-# the only step - run the pipeline notebook (writes Figures 1-16, the tables and the interactive map)
+# the only step - run the pipeline notebook (writes fig1-fig14, the tables and the interactive map)
 jupyter nbconvert --to notebook --execute --inplace notebooks/cisc7204_pipeline_M3_vivi.ipynb
 ```
 

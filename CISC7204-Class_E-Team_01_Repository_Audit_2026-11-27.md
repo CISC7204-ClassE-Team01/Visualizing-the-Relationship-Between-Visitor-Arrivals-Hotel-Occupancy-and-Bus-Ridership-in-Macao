@@ -359,3 +359,13 @@ video\CISC7204-ClassE-Team01_Team Project Introductory Video ppt.pptx 6.21 MB
 4. MGTO 原始 45 个工作簿未逐格重算，数值一致性以前述 `data_processed/` 与 `Dataset/` 为基准。
 5. 视频内容未做质量评价，仅登记命名与体积问题。
 *（内容由AI生成，仅供参考）*
+
+---
+
+## Addendum 2026-11-28 — statement superseded
+
+The PASS recorded above under 路径可移植性 quotes the report's sentence that `cisc7204_proposal_figures_colour.ipynb`
+hard-codes an absolute path. That notebook was deleted on 2026-11-28 (its six drawing cells duplicated code cells
+19-24 of the pipeline notebook), and the sentence naming it was removed from Section 10.3 of the report in the same
+revision. The conclusion does not change: both notebooks that remain resolve their inputs by walking up to the folder
+that holds `data_processed`, and neither file now carries a machine-specific path.

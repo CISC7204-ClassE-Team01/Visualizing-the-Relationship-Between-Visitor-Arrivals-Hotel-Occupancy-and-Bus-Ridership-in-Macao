@@ -9,8 +9,8 @@ Artifacts compared:
 | Artifact | Role |
 | --- | --- |
 | `Proposal/CISC7204_ClassE_Team01_Proposal.docx` (+ `.pdf` re-exported 2026-11-24) | the written deliverable |
-| `notebooks/CISC7204_ClassE_Team01_Visualization_updated.ipynb` | Figures 1-16 and the H1-H3 tests (25 code cells, executed top to bottom, 0 errors, 0 unexecuted) |
-| `notebooks/cisc7204_pipeline_M3_vivi.ipynb` | cleaning, integration, Figures 1-6 of the proposal (40 code cells, all outputs stored) |
+| `notebooks/CISC7204_ClassE_Team01_Visualization_updated.ipynb` | ten figures (Figures 3, 4, 7, 8, 9, 11, 17, 20, 21, 24 of the report) and the H1-H3 tests (48 cells, 27 of them code, executed top to bottom, 0 errors, 0 unexecuted) |
+| `notebooks/cisc7204_pipeline_M3_vivi.ipynb` | cleaning, integration, the six proposal figures, and `fig7`-`fig14` (83 cells, 40 of them code, all executed 2026-11-28, 0 errors) |
 | `notebooks/cisc7204_proposal_figures_colour.ipynb` | the original colour set of the six proposal figures |
 | `data_processed/*.csv` | the single source of every number below |
 
@@ -73,10 +73,10 @@ The matching layers are frozen to that window, so the shares below are reproduci
 | Item | Was | Current state | Status |
 | --- | --- | --- | --- |
 | README Figure-to-cell table | cells 4 / 6 / 8 / 10 / 12 / 14 | **code cells 19-24** of the pipeline notebook (Figures 1-6 of the proposal) | Fixed |
-| README notebook size | "81 cells" | **81 cells, of which 40 are code** (80 before this revision; the note added after Section 1 makes it 81) | Fixed |
+| README notebook size | "81 cells" | **83 cells, of which 40 are code** (counted on `notebooks/cisc7204_pipeline_M3_vivi.ipynb` on 2026-11-28) | Fixed |
 | README long-horizon window | "2015-2026" | **2015-01 to 2026-09** (the DSEC series starts in 2008; the long line runs to 2026-09) | Fixed |
 | README quarterly extremes | 4.95 to 10.40, 74.9% to 89.9% | the corrected extremes of section 1 above | Fixed |
-| Unnumbered panels in the visualisation notebook | 5 panels had no figure number | **Figures 1-16, one label per figure, increasing with the section order** (previously Figure 4 appeared in section 8, Figures 2-3 after sections 12-13) | Fixed |
+| Unnumbered panels in the visualisation notebook | 5 panels had no figure number | **24 labelled figures in the report (Figures 1-24), one label per figure, increasing with the section order** (previously Figure 4 appeared in section 8, Figures 2-3 after sections 12-13); the notebook's own diagnostic panels carry the report numbers, not a separate 1-16 series | Fixed |
 | Machine paths | the visualisation notebook carried `C:\` paths for its inputs | derived with `pathlib` from the notebook's own location, with a walk-up fallback; the run log now prints the figure folder as a repository-relative path | Fixed |
 
 ## 6. Repository hygiene
@@ -97,3 +97,22 @@ These are deliberately left out of this commit; none of them contradicts a numbe
    separate grayscale figure set is published.
 4. **Static dashboard hosting.** `Dashboard/` runs locally (`app.py`, Dash build) and a static HTML preview is
    committed; there is no public URL.
+
+## 8. Addendum — final revision, 2026-11-28
+
+Sections 1-7 above are the record of the 2026-11-24 revision and are kept as written. Three things changed after
+that date, and the numbers in the older sections that refer to them are superseded by this addendum.
+
+| Item | State on 2026-11-24 (sections above) | State delivered on 2026-11-28 |
+| --- | --- | --- |
+| `cisc7204_proposal_figures_colour.ipynb` | listed as the third notebook, "the original colour set of the six proposal figures" | **removed from the repository**; its six drawing cells duplicated code cells 19-24 of the pipeline notebook, which now own figures fig1-fig6 |
+| Figures drawn by the visualization notebook | "Figures 1-16" | **ten figures**: the nine analytical charts plus the dashboard shot. The other six `viz_*` files in `figures/` are the superseded style twins, still on disk so that the report's figure register can be traced, but no longer drawn from the proposal data |
+| Pipeline notebook output | "Figures 1-6 of the proposal" (its own section 12) | **fourteen chart files, `fig1` to `fig14`**: sections 12, 14 and 15 all write into `figures/` |
+
+What the final report therefore claims, and what can be checked against the tree:
+
+1. `figures/` holds 30 colour PNG files - 16 with the `viz_` prefix and 14 pipeline charts named `fig1` to `fig14`.
+2. The report embeds 24 numbered figures: 10 drawn by the visualization notebook (Figures 3, 4, 7, 8, 9, 11, 17, 20, 21, 24) and 14 derived from the pipeline notebook (Figures 1, 2, 5, 6, 10, 12, 13, 14, 15, 16, 18, 19, 22, 23, where `fig12_optional_blocks.png` supplies Figures 22 and 23 as its upper and lower halves).
+3. Both notebooks were executed to completion on 2026-11-28 for this revision. The pipeline notebook ran 40 of 40 code cells with no error and no unexecuted cell; `fig1`-`fig14` were rewritten, and the report was re-synced so that all 24 embedded figures come from the delivered run; `fig1` gained an x-axis label and `fig10` gained a figure-level legend, both re-embedded with the axis heights recomputed from the new pixel dimensions. The visualization notebook carries 27 code cells, all executed. The six cells that had been left unexecuted in the copy of record (code cells 19-23 and 30, which draw `fig1`-`fig6` and `fig8`) now carry their own inline output, so a run of the delivered file shows 0 unexecuted code cells.
+4. The closing gate at the end of the visualization notebook asserts that all 16 `viz_*` files exist. It is deliberately left as delivered: pruning the six twins from `figures/` would fail that gate, and the gate is the reason the traceability copies cannot disappear by accident. The report no longer describes this notebook as drawing sixteen figures.
+
