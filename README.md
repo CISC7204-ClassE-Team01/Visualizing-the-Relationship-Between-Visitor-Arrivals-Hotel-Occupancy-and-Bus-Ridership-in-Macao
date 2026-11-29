@@ -26,9 +26,9 @@ notebook.** The two tables further down give that chain file by file.
 
 The final proposal deliverables are in `Proposal/`; the figures used in that proposal
 (`figures/fig1_general_trend.png` to `figures/fig6_workplan.png`) are drawn by code cells 19-24 of
-`notebooks/cisc7204_pipeline_M3_vivi.ipynb`. The other notebooks are separate team-member working or
+`notebooks/cisc7204_pipeline_M3.ipynb`. The other notebooks are separate team-member working or
 extended-analysis material and are not required to reproduce the proposal document.
-`notebooks/cisc7204_pipeline_M3_vivi.ipynb` is the preferred extended analysis notebook; the
+`notebooks/cisc7204_pipeline_M3.ipynb` is the preferred extended analysis notebook; the
 `Visualization_updated` notebook is retained as individual work and now points to the pipeline
 notebook for the six figures it used to duplicate. The former
 `notebooks/cisc7204_proposal_figures_colour.ipynb` was removed on 2026-11-28: its six drawing cells
@@ -61,7 +61,7 @@ python scripts/build_panels.py
 python scripts/data_cleaning/03_panel_build.py
 
 # Step 6 - optional: the monthly / quarterly / annual tables of Section 14
-#          (legacy helper - the M3 notebook now derives and rewrites the same CSVs)
+#          The M3 notebook also calls this script in Section 14 after refreshing the inputs.
 python scripts/build_period_analysis.py
 
 # Step 7 - copy the panels the dashboard reads: MD5 compared, copied only when different
@@ -71,8 +71,8 @@ python scripts/sync_dashboard_data.py --check      # read-only verification, wri
 # Step 8 - redraw the six proposal figures (figures/fig1..fig6) from data_processed/
 #          they are drawn by code cells 19-24 of the pipeline notebook, so step 8 and the
 #          pipeline run of step 9 are the same execution
-jupyter nbconvert --to notebook --execute notebooks/cisc7204_pipeline_M3_vivi.ipynb \
-        --output cisc7204_pipeline_M3_vivi.ipynb
+jupyter nbconvert --to notebook --execute notebooks/cisc7204_pipeline_M3.ipynb \
+        --output cisc7204_pipeline_M3.ipynb
 
 # Step 9 - open reports/cisc7204-Class_E-Team_01-FinalReport.docx and export to PDF
 #          (Word: File > Export > Create PDF/XPS, or LibreOffice --convert-to pdf)
@@ -106,7 +106,7 @@ are a monthly sum of the district x hour panel, so it proves the aggregation is 
 about the extraction behind it.
 
 **The M3 pipeline is one file and needs no helper script.**
-`notebooks/cisc7204_pipeline_M3_vivi.ipynb` builds every panel, the matching layers, the
+`notebooks/cisc7204_pipeline_M3.ipynb` builds every panel, the matching layers, the
 period tables, the 24-district geometry and all fourteen chart files (fig1 to fig14) inside its own cells, and
 displays each figure in the notebook. Run it top to bottom; nothing has to be executed
 beforehand. `scripts/build_period_analysis.py` and `scripts/build_district_map.py` are
@@ -136,13 +136,13 @@ network access to retrieve it again.
 | `scripts/build_panels.py` | Builds the three integrated panels from raw / intermediate files, snapshotting the previous versions first |
 | `scripts/sync_dashboard_data.py` | Copies the panels from `data_processed/` into `Dashboard/data/`, MD5 compared; `--check` verifies only |
 | `figures/fig1_general_trend.png` ... `fig6_workplan.png` | The six figure files embedded in the proposal, in proposal order; drawn by code cells 19-24 of the pipeline notebook below |
-| `notebooks/cisc7204_pipeline_M3_vivi.ipynb` | Main analysis pipeline: cleaning, panels, matching layer, Figures 1-14 as drawn in Sections 12, 14 and 15, the six proposal figures (code cells 19-24) and the 24-district map with its interactive twin (Section 15) |
-| `scripts/build_period_analysis.py` | Legacy: first wrote the monthly / quarterly / annual tables and the optional blocks. Section 14 of the notebook now derives them itself and rewrites the same CSVs |
+| `notebooks/cisc7204_pipeline_M3.ipynb` | Main analysis pipeline: cleaning, panels, matching layer, Figures 1-14 as drawn in Sections 12, 14 and 15, the six proposal figures (code cells 19-24) and the 24-district map with its interactive twin (Section 15) |
+| `scripts/build_period_analysis.py` | Builds period tables and optional blocks. The pipeline notebook calls it before plotting Section 14, including the matched January–September shift tables |
 | `figures/fig7_*.png` ... `fig13_*.png` | The seven extra figures drawn by Section 14 - **not** embedded in the proposal |
 | `scripts/build_district_map.py` | Legacy: first built the 24-district geometry layer, its indicators and Figure 14. Section 15 of the notebook now builds all three from the panel it already holds |
 | `data/geo/stats_zones/` | Source statistical-district polygons (GeoJSON, WGS84), one file per district |
 | `figures/fig14_district_choropleth.png` | The three-panel district map, drawn and displayed by Section 15 of the notebook - **not** embedded in the proposal |
-| `figures/archive/` | Superseded figures kept for traceability - **not** used by the proposal |
+| `figures_archive/` | Superseded figures retained for traceability |
 | `data/mgtodataplus/` | MGTO *Macao Tourism Data Plus* district x hour downloads (year-to-date workbooks) |
 | `data/dsec_timeseries/` | DSEC key-indicator JSON snapshots used for the arrivals series |
 | `data/data.gov.mo_bus_route_shp/` | data.gov.mo bus route / stop shapefile export |
@@ -153,35 +153,11 @@ network access to retrieve it again.
 | `Proposal/` | Final deliverable: proposal `.docx` and `.pdf` |
 | `cisc7204-Class_E-Team_01_WorkPlan01.docx/.pdf`, `cisc7204-Class_E-Team_01_Photos/` | Course work plan and team photos submitted with the proposal |
 
-`figures/archive/legacy_fig1_research_question_supply_demand_match.png` and
-`legacy_fig2_supplementary_district_event_shuttle.png` are older drawings whose names
-began with `fig1_` and `fig2_`. They were moved into `archive/` and prefixed `legacy_`
-so that the `fig1_...` / `fig2_...` prefixes in `figures/` map one-to-one onto Figure 1
-and Figure 2 of the proposal.
-
-**Figure names (convention since 2026-11-27).** Every file in `figures/` carries the
-number it has in the report, so a chart can be matched to its caption without opening the
-register, and re-running a notebook overwrites the file the report cites instead of leaving
-an unreferenced copy beside it:
-
-- `fig1_...` to `fig14_...` - drawn by `notebooks/cisc7204_pipeline_M3_vivi.ipynb` (14
-  files). Since 2026-11-28 the same cell (section 14, cell 66) also writes
-  `fig12a_optional_event_gateway.png` and `fig12b_optional_shuttle_goldenweek.png`, the two
-  halves that Figures 22 and 23 of the report print separately; `fig12_optional_blocks.png`
-  keeps the five blocks as a single frame for anyone reading `figures/` directly and is no
-  longer embedded in the report. That makes 16 pipeline files and 32 PNGs in `figures/`.
-  Since 2026-11-28 `fig1`-`fig6` are written only by this notebook: the former
-  `cisc7204_proposal_figures_colour.ipynb`, which re-emitted the same six names, has been removed;
-- `viz_...` - 16 files named by `notebooks/CISC7204_ClassE_Team01_Visualization_updated.ipynb`,
-  of which 10 are still drawn there (`viz_fig02a`, `viz_fig_h1`, `viz_fig_h2`, `viz_fig06`-`viz_fig12`).
-  The other six - `viz_fig01_arrivals_longrun`, `viz_fig02b_zone_mismatch`, `viz_fig03_hourly_mismatch`,
-  `viz_fig04_intensity_decline`, `viz_fig05_seasonality_2026`, `viz_fig05b_district_hour_heatmap` - are
-  the earlier styled twins of `fig1`, `fig2`, `fig3`, `fig4`, `fig8` and `fig5`. Their drawing cells were
-  replaced by pointer comments on 2026-11-28 and no document embeds them any more; the PNGs are kept
-  unchanged on disk for comparison. A luminance-converted copy of each was kept in `figures/grayscale/`
-  for print checks; that folder has been moved out of the repository, so the delivered tree holds only
-  the colour figures;
-- `legacy_...` - superseded drawings in `figures/archive/`.
+The `figures/` folder contains the 26 PNGs generated by the two notebooks.
+The pipeline notebook writes 16 PNGs, including the two separately exported
+parts of Figure 12 and the district choropleth rendered through the shared
+map renderer in Section 15. The visualisation notebook writes ten `viz_*` PNGs.
+The eight superseded and legacy charts are in `figures_archive/`.
 
 An earlier build prefixed the pipeline figures with `pipe_` (`pipe_fig14_district_choropleth.png`
 and the rest). Those names are gone: `build_district_map.py` and the notebooks write
@@ -263,15 +239,12 @@ cell, and the PNG written by this notebook is the artwork embedded in the final 
 `fig8_seasonality.png` (fig8, Figure 10). The visualisation notebook now carries a pointer comment
 in place of each of those six figures, so each of them is produced by exactly one cell in the
 repository. The six `viz_fig*` twins they replaced (`viz_fig01`, `viz_fig02b`, `viz_fig03`,
-`viz_fig04`, `viz_fig05_seasonality_2026`, `viz_fig05b`) stay on disk unchanged but are no longer
-drawn and are no longer embedded by `Proposal/` or the report; the ten `viz_fig*` files the
+`viz_fig04`, `viz_fig05_seasonality_2026`, `viz_fig05b`) are retained in `figures_archive/` and are no longer drawn or embedded by `Proposal/` or the report; the ten `viz_fig*` files the
 visualisation notebook still draws are. Cell 30 also keeps its printed seasonal-index diagnostics.
 
 What the pipeline still draws, in addition to those six: code cell 24 (`fig6_workplan.png`),
-code cell 29 (`fig7_monthly_dashboard.png`) and code cells 31-35 (`fig9` to `fig13`). Code cell 37 does
-not draw `fig14_district_choropleth.png`: it asserts that the file exists and displays it,
-and the file is rendered by `scripts/build_district_map.py`. The cell numbers above are
-counted over **code cells only** in `notebooks/cisc7204_pipeline_M3_vivi.ipynb`.
+code cell 29 (`fig7_monthly_dashboard.png`) and code cells 31-35 (`fig9` to `fig13`). Code cell 37 renders and displays `fig14_district_choropleth.png` using the shared plot function in `scripts/build_district_map.py`. The cell numbers above are
+counted over **code cells only** in `notebooks/cisc7204_pipeline_M3.ipynb`.
 `notebooks/cisc7204_proposal_figures_colour.ipynb` was deleted on 2026-11-28: its six drawing cells
 (code cells 3-8) were an 86-95% textual copy of pipeline code cells 19-24 and wrote the same six
 file names into `figures/`, so it was a duplicate rather than an independent source. Step 8 of
@@ -311,7 +284,7 @@ code cells only.
 | H2 arrivals ~ hotel occupancy | Pearson, monthly and quarterly | r = 0.913 monthly (p = 7.8e-15) and r = 0.970 quarterly (p = 1.9e-07), **supported**; the overnight / same-day split moves in the expected direction but the intervals overlap, so it is reported as direction only | Section 7, code cell 7; scatter matrix in Section 9 |
 | H3 occupancy ~ bus ridership, controlling for arrivals | Partial correlation (residuals on arrivals) plus bootstrap percentile interval | raw r = 0.741, **partial r = 0.179 (p = 0.296)** - not significant: the occupancy-ridership link is largely explained by demand scale | Section 9, code cell 11 |
 
-`notebooks/cisc7204_pipeline_M3_vivi.ipynb` does not repeat those tests; its Section 1
+`notebooks/cisc7204_pipeline_M3.ipynb` does not repeat those tests; its Section 1
 markdown cell says where they live, so a reviewer reading only the pipeline does not
 mistake the absence of a correlation cell for an absent test.
 
@@ -319,7 +292,7 @@ mistake the absence of a correlation cell for an absent test.
 
 ## 6. M3 pipeline: monthly, quarterly and annual analysis
 
-The proposal quotes a single quarterly table and a pooled correlation. `notebooks/cisc7204_pipeline_M3_vivi.ipynb`
+The proposal quotes a single quarterly table and a pooled correlation. `notebooks/cisc7204_pipeline_M3.ipynb`
 (the M3 pipeline, 83 cells of which 40 are code) extends that into three time grains and draws the four analysis layers that were
 computed but never plotted. Section 14 of that notebook does all of this itself: cell 14.0 derives every table
 from the panels the notebook already holds and writes them to `data_processed/`, so there is no helper script and
@@ -327,7 +300,7 @@ no CSV is read back from disk. Section 15 does the same for the geometry layer.
 
 ```bash
 # the only step - run the pipeline notebook (writes fig1-fig14, the tables and the interactive map)
-jupyter nbconvert --to notebook --execute --inplace notebooks/cisc7204_pipeline_M3_vivi.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/cisc7204_pipeline_M3.ipynb
 ```
 
 | Output | Grain | Rows | Content |
@@ -343,7 +316,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/cisc7204_pipeline_
 | `optional_gateways_summary.csv` | gateway | 8 | departures and share of gateway departures |
 | `optional_shuttle_quarterly.csv` | quarter | 32 | hotel / point-to-point shuttle channel |
 | `optional_goldenweek_summary.csv` | holiday year | 24 | Golden Week demand against the month average |
-| `optional_2026_zone_shift.csv`, `optional_2026_hour_shift.csv` | zone / hour | 3 / 24 | 2026 Jan-Sep against the 2023-2025 baseline, in percentage points |
+| `optional_2026_zone_shift.csv`, `optional_2026_hour_shift.csv` | zone / hour | 3 / 24 | January–September 2026 against January–September 2023–2025, in percentage points |
 
 Figures 7-13 (monthly dashboard, seasonality, quarterly evolution, annual alignment, monthly zone share,
 optional blocks, 2026 shift) are drawn by Section 14 of the pipeline notebook into `figures/`.
@@ -372,7 +345,7 @@ notebook already has open; the cell below is the whole reproduction step.
 ```bash
 # nothing to run before the notebook - Section 15 downloads the polygons if they are missing,
 # merges them, assigns the 586 stops and draws Figures 14-16 in place
-jupyter nbconvert --to notebook --execute --inplace notebooks/cisc7204_pipeline_M3_vivi.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/cisc7204_pipeline_M3.ipynb
 ```
 
 | Output | Shape | Content |

@@ -10,7 +10,7 @@ Artifacts compared:
 | --- | --- |
 | `Proposal/CISC7204_ClassE_Team01_Proposal.docx` (+ `.pdf` re-exported 2026-11-24) | the written deliverable |
 | `notebooks/CISC7204_ClassE_Team01_Visualization_updated.ipynb` | ten figures (Figures 3, 4, 7, 8, 9, 11, 17, 20, 21, 24 of the report) and the H1-H3 tests (48 cells, 27 of them code, executed top to bottom, 0 errors, 0 unexecuted) |
-| `notebooks/cisc7204_pipeline_M3_vivi.ipynb` | cleaning, integration, the six proposal figures, and `fig7`-`fig14` (83 cells, 40 of them code, all executed 2026-11-28, 0 errors) |
+| `notebooks/cisc7204_pipeline_M3.ipynb` | cleaning, integration, the six proposal figures, and `fig7`-`fig14` (83 cells, 40 of them code, all executed 2026-11-28, 0 errors) |
 | `notebooks/cisc7204_proposal_figures_colour.ipynb` | the original colour set of the six proposal figures |
 | `data_processed/*.csv` | the single source of every number below |
 
@@ -65,7 +65,7 @@ The matching layers are frozen to that window, so the shares below are reproduci
 | Numbering | notebook had H1 = arrivals ~ occupancy, H2 = arrivals ~ bus | **H1 arrivals ~ bus ridership; H2 arrivals ~ hotel occupancy; H3 occupancy ~ bus ridership controlling for arrivals**, matching the proposal | notebook Section 9; README "H1-H3 at a glance" | Fixed |
 | H1 / H2 location | - | Section 7, code cell 7 (H1 monthly and quarterly; H2 monthly and quarterly) | notebook, counted from 1 | Documented |
 | H3 location | - | Section 9, code cell 11: partial correlation plus bootstrap percentile interval | notebook | Documented |
-| Pipeline notebook | no mention of H1-H3, which reads like "no test was done" | a markdown note after Section 1 points to both notebooks and cells; no code or output changed | `cisc7204_pipeline_M3_vivi.ipynb`, cell 5 | Fixed |
+| Pipeline notebook | no mention of H1-H3, which reads like "no test was done" | a markdown note after Section 1 points to both notebooks and cells; no code or output changed | `cisc7204_pipeline_M3.ipynb`, cell 5 | Fixed |
 | Figure 5 registry label | "Pairwise support for H2/H3" | **"Pairwise support for H1-H3"** | notebook Section 17 summary table | Fixed |
 
 ## 5. Figures and cell references
@@ -73,7 +73,7 @@ The matching layers are frozen to that window, so the shares below are reproduci
 | Item | Was | Current state | Status |
 | --- | --- | --- | --- |
 | README Figure-to-cell table | cells 4 / 6 / 8 / 10 / 12 / 14 | **code cells 19-24** of the pipeline notebook (Figures 1-6 of the proposal) | Fixed |
-| README notebook size | "81 cells" | **83 cells, of which 40 are code** (counted on `notebooks/cisc7204_pipeline_M3_vivi.ipynb` on 2026-11-28) | Fixed |
+| README notebook size | "81 cells" | **83 cells, of which 40 are code** (counted on `notebooks/cisc7204_pipeline_M3.ipynb` on 2026-11-28) | Fixed |
 | README long-horizon window | "2015-2026" | **2015-01 to 2026-09** (the DSEC series starts in 2008; the long line runs to 2026-09) | Fixed |
 | README quarterly extremes | 4.95 to 10.40, 74.9% to 89.9% | the corrected extremes of section 1 above | Fixed |
 | Unnumbered panels in the visualisation notebook | 5 panels had no figure number | **24 labelled figures in the report (Figures 1-24), one label per figure, increasing with the section order** (previously Figure 4 appeared in section 8, Figures 2-3 after sections 12-13); the notebook's own diagnostic panels carry the report numbers, not a separate 1-16 series | Fixed |

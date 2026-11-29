@@ -25,7 +25,7 @@ only need to run the notebooks.
 ## 1. The two notebooks at a glance
 
 
-|                  | `notebooks/cisc7204_pipeline_M3_vivi.ipynb`                                                                                                                       | `notebooks/CISC7204_ClassE_Team01_Visualization.ipynb`                        |
+|                  | `notebooks/cisc7204_pipeline_M3.ipynb`                                                                                                                       | `notebooks/CISC7204_ClassE_Team01_Visualization.ipynb`                        |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | Short name below | **M3 pipeline**                                                                                                                                                   | **Visualisation notebook**                                                    |
 | Cells            | 83 (40 code)                                                                                                                                                      | 38 (21 code)                                                                  |
@@ -175,7 +175,7 @@ $py = "C:\Users\user\anaconda3\python.exe"
 $nb = "--to", "notebook", "--execute", "--inplace", "--ExecutePreprocessor.timeout=3000"
 
 # Step 1 - cleaning pipeline, panels, figures fig1-fig14, interactive map (the long one)
-& $py -m jupyter nbconvert @nb "notebooks\cisc7204_pipeline_M3_vivi.ipynb"
+& $py -m jupyter nbconvert @nb "notebooks\cisc7204_pipeline_M3.ipynb"
 
 # Step 2 - statistical tests and the 10 viz_ figures; only after Step 1 has finished
 & $py -m jupyter nbconvert @nb "notebooks\CISC7204_ClassE_Team01_Visualization.ipynb"
