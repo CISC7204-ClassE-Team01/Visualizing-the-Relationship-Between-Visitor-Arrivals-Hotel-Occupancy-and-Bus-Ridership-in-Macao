@@ -11,10 +11,12 @@
 pandas>=2.2
 numpy>=1.26
 scipy>=1.13
+statsmodels>=0.14
 openpyxl>=3.1
 
 # figures and dashboard
 matplotlib>=3.8
+Pillow>=10
 seaborn>=0.13
 plotly>=5.22
 dash>=2.17

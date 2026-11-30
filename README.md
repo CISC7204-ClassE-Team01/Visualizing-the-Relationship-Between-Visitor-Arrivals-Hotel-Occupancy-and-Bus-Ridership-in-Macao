@@ -280,9 +280,9 @@ code cells only.
 
 | Hypothesis | Test | Result | Notebook / cell |
 | --- | --- | --- | --- |
-| H1 arrivals ~ bus ridership | Pearson, monthly (n = 36) and quarterly (n = 12) | r = 0.759 monthly (p = 8.2e-08) and r = 0.917 quarterly (p = 2.7e-05), **supported** | Section 7, code cell 7 |
-| H2 arrivals ~ hotel occupancy | Pearson, monthly and quarterly | r = 0.913 monthly (p = 7.8e-15) and r = 0.970 quarterly (p = 1.9e-07), **supported**; the overnight / same-day split moves in the expected direction but the intervals overlap, so it is reported as direction only | Section 7, code cell 7; scatter matrix in Section 9 |
-| H3 occupancy ~ bus ridership, controlling for arrivals | Partial correlation (residuals on arrivals) plus bootstrap percentile interval | raw r = 0.741, **partial r = 0.179 (p = 0.296)** - not significant: the occupancy-ridership link is largely explained by demand scale | Section 9, code cell 11 |
+| H1 arrivals ~ bus ridership | Pearson, monthly (n = 36) and quarterly (n = 12) | r = 0.759 monthly, 0.917 quarterly, and 0.457 in first differences | visualization notebook, cells 15 and 21 |
+| H2 arrivals ~ hotel occupancy | Pearson and Williams tests | r = 0.913 monthly and 0.970 quarterly. The overnight versus same-day occupancy comparison has nominal Williams p = 0.463 | visualization notebook, cells 15 and 19–21 |
+| H3 occupancy ~ bus ridership, controlling for arrivals | Partial correlation | r = 0.179, nominal p = 0.303. In first differences, r = 0.080, nominal p = 0.652 | visualization notebook, cell 21 |
 
 `notebooks/cisc7204_pipeline_M3.ipynb` does not repeat those tests; its Section 1
 markdown cell says where they live, so a reviewer reading only the pipeline does not
